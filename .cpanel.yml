@@ -1,0 +1,15 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/tgmprin2/public_html
+    - export REPOPATH=/home/tgmprin2/repositories/tgmprin
+    - /bin/rm -rf $DEPLOYPATH/build
+    - /bin/cp -R public/build $DEPLOYPATH/
+    - /bin/cp -R public/images $DEPLOYPATH/
+    - /bin/cp public/favicon.ico $DEPLOYPATH/
+    - /bin/cp public/robots.txt $DEPLOYPATH/
+    - sed "s|__DIR__.'/../|'$REPOPATH/|g" public/index.php > $DEPLOYPATH/index.php
+    - test -f $DEPLOYPATH/.htaccess || /bin/cp public/.htaccess $DEPLOYPATH/.htaccess
+    - grep -q "index.php" $DEPLOYPATH/.htaccess || (echo "" >> $DEPLOYPATH/.htaccess && cat public/.htaccess >> $DEPLOYPATH/.htaccess)
+    - ln -sfn $REPOPATH/storage/app/public $DEPLOYPATH/storage
+    - chmod -R 775 $REPOPATH/storage $REPOPATH/bootstrap/cache
